@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Demo CRM — Config-Driven App Generator
 
-## Getting Started
+> Write a JSON config. Get a working app.
 
-First, run the development server:
+## 🔗 Live Demo
+[democrm-live.vercel.app](https://democrm-live.vercel.app)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🏗️ Architecture
+
+```mermaid
+flowchart TD
+    A[config/app.json] --> B[PageRenderer]
+    B --> C[FormRenderer]
+    B --> D[TableRenderer]
+    B --> E[CSVImport]
+    C --> F[/api/data/table]
+    D --> F
+    E --> F
+    F --> G[(Supabase PostgreSQL)]
+    F --> H[Resend Email]
+    I[Supabase Auth] --> F
+    I --> B
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ⚙️ How It Works
+1. `config/app.json` defines pages, components, and fields
+2. `PageRenderer` reads the config and renders the correct components
+3. All API endpoints are generated dynamically from config
+4. `safeConfig()` ensures the app never crashes on bad/incomplete config
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🚀 Stack
+- **Frontend** — Next.js 16, TypeScript, Tailwind CSS
+- **Database** — Supabase (PostgreSQL + Auth)
+- **Email** — Resend
+- **Deployment** — Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## ✅ Features
+- Config-driven UI — forms, tables, pages from JSON
+- Resilient to broken/incomplete config
+- CSV import with preview
+- Email notifications on record creation
+- Mobile responsive
+- User-scoped data with Row Level Security
