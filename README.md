@@ -13,7 +13,7 @@ flowchart TD
     B --> C[FormRenderer]
     B --> D[TableRenderer]
     B --> E[CSVImport]
-    C --> F[/api/data/table]
+    C --> F[API Route - data table]
     D --> F
     E --> F
     F --> G[(Supabase PostgreSQL)]
