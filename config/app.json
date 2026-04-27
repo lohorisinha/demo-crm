@@ -1,0 +1,73 @@
+{
+  "app": {
+    "id": "demo-crm",
+    "name": "Demo CRM",
+    "language": "en"
+  },
+  "pages": [
+    {
+      "id": "contacts",
+      "title": "Contacts",
+      "components": [
+        {
+          "type": "csv_import",
+          "id": "contacts-import",
+          "title": "Import Contacts via CSV",
+          "dataSource": "contacts"
+        },
+        {
+          "type": "form",
+          "id": "contact-form",
+          "title": "Add Contact",
+          "dataSource": "contacts",
+          "fields": [
+            { "name": "name", "type": "text", "label": "Name", "required": true },
+            { "name": "email", "type": "email", "label": "Email", "required": true },
+            { "name": "phone", "type": "text", "label": "Phone", "required": false },
+            { "name": "notes", "type": "textarea", "label": "Notes", "required": false }
+          ]
+        },
+        {
+          "type": "table",
+          "id": "contacts-table",
+          "title": "All Contacts",
+          "dataSource": "contacts",
+          "columns": [
+            { "key": "name", "label": "Name" },
+            { "key": "email", "label": "Email" },
+            { "key": "phone", "label": "Phone" },
+            { "key": "notes", "label": "Notes" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tasks",
+      "title": "Tasks",
+      "components": [
+        {
+          "type": "form",
+          "id": "task-form",
+          "title": "Add Task",
+          "dataSource": "tasks",
+          "fields": [
+            { "name": "title", "type": "text", "label": "Task Title", "required": true },
+            { "name": "due_date", "type": "date", "label": "Due Date", "required": false },
+            { "name": "status", "type": "select", "label": "Status", "required": true, "options": ["todo", "in-progress", "done"] }
+          ]
+        },
+        {
+          "type": "table",
+          "id": "tasks-table",
+          "title": "All Tasks",
+          "dataSource": "tasks",
+          "columns": [
+            { "key": "title", "label": "Title" },
+            { "key": "due_date", "label": "Due Date" },
+            { "key": "status", "label": "Status" }
+          ]
+        }
+      ]
+    }
+  ]
+}
