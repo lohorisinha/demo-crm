@@ -7,9 +7,6 @@ The CRM is just the example — the real thing is the engine underneath that tur
 
 ---
 
-## 🔗 Live Demo
-**[democrm-live.vercel.app](https://democrm-live.vercel.app)**
-
 > ⚠️ This is a demo application. Data is user-scoped and stored in a real database (Supabase), but the app is not intended for production use.
 
 ---
