@@ -1,15 +1,10 @@
 # Demo CRM : Config-Driven App Generator
-
-> **Write a JSON config. Get a fully working app : forms, tables, auth, APIs, database. All of it.**
+**Write a JSON config. Get a fully working app : forms, tables, auth, APIs, database. All of it.**
 
 This is a demonstration of a mini app generator platform (inspired by [base44.com](https://base44.com)).
 The CRM is just the example, the real thing is the engine underneath that turns JSON into a live application.
 
----
-
 > This is a demo application. Data is user-scoped and stored in a real database (Supabase), but the app is not intended for production use.
-
----
 
 ## Architecture
 
